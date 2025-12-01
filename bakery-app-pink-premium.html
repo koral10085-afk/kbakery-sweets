@@ -1,0 +1,2188 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Moments - קונדיטוריה ביתית בוטיק</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --soft-pink: #FFF0F5;
+            --pink-light: #FFE4E1;
+            --pink-medium: #FFC0CB;
+            --pink-accent: #FFB6C1;
+            --rose-gold: #E8B4B8;
+            --text-dark: #2C2C2C;
+            --text-medium: #666666;
+            --white: #FFFFFF;
+            --success: #4CAF50;
+            --warning: #FF6B6B;
+            --shadow-light: rgba(0, 0, 0, 0.08);
+            --shadow-medium: rgba(0, 0, 0, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Assistant', sans-serif;
+            background: linear-gradient(180deg, var(--soft-pink) 0%, var(--white) 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            position: relative;
+            font-weight: 400;
+        }
+
+        /* Subtle Pattern Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 1px 1px, var(--pink-light) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        /* Loading Animation */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--white);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-screen.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--pink-light);
+            border-top-color: var(--rose-gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Announcement Bar */
+        .announcement-bar {
+            background: linear-gradient(90deg, var(--rose-gold), var(--pink-accent));
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            padding: 2rem 1rem;
+            box-shadow: 0 2px 20px var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .logo {
+            font-family: 'Varela Round', sans-serif;
+            font-size: 2.8rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+            position: relative;
+            font-weight: 400;
+        }
+
+        .tagline {
+            color: var(--text-medium);
+            font-size: 1rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Trust Badges */
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-medium);
+        }
+
+        .badge-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--pink-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        /* Countdown Timer */
+        .order-countdown {
+            background: var(--white);
+            margin: 2rem auto;
+            max-width: 600px;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px var(--shadow-light);
+            text-align: center;
+        }
+
+        .countdown-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .time-unit {
+            text-align: center;
+        }
+
+        .time-value {
+            background: var(--pink-light);
+            color: var(--text-dark);
+            font-size: 2rem;
+            font-weight: 700;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            min-width: 60px;
+            display: block;
+        }
+
+        .time-label {
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            margin-top: 0.5rem;
+        }
+
+        /* Limited Stock Banner */
+        .stock-alert {
+            background: var(--warning);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            display: inline-block;
+            margin: 1rem auto;
+            font-size: 0.9rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Social Proof */
+        .social-proof {
+            background: var(--white);
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 1200px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px var(--shadow-light);
+        }
+
+        .reviews-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .reviews-title {
+            font-family: 'Varela Round', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 400;
+        }
+
+        .rating-summary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .stars {
+            color: #FFD700;
+            font-size: 1.5rem;
+        }
+
+        .review-carousel {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            padding: 1rem 0;
+            scroll-behavior: smooth;
+        }
+
+        .review-card {
+            flex: 0 0 300px;
+            background: var(--soft-pink);
+            padding: 1.5rem;
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .review-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            color: var(--rose-gold);
+        }
+
+        .review-date {
+            font-size: 0.8rem;
+            color: var(--text-medium);
+        }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            background: var(--white);
+            border: 2px solid var(--pink-light);
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .category-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--shadow-light);
+        }
+
+        .category-btn.active {
+            background: var(--rose-gold);
+            color: white;
+            border-color: var(--rose-gold);
+        }
+
+        /* Products Grid */
+        .products-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px var(--shadow-light);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px var(--shadow-medium);
+        }
+
+        /* Product Badges */
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--warning);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 10;
+        }
+
+        .product-badge.bestseller {
+            background: var(--success);
+        }
+
+        .product-badge.limited {
+            background: var(--warning);
+            animation: pulse 2s infinite;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--pink-light), var(--pink-accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-name {
+            font-family: 'Varela Round', sans-serif;
+            font-size: 1.4rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            font-weight: 400;
+        }
+
+        .product-description {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .product-stats {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-medium);
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--pink-light);
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: var(--text-medium);
+            font-size: 1.1rem;
+            margin-right: 0.5rem;
+        }
+
+        .add-to-cart {
+            background: linear-gradient(135deg, var(--rose-gold), var(--pink-accent));
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(232, 180, 184, 0.4);
+        }
+
+        .add-to-cart:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(232, 180, 184, 0.6);
+        }
+
+        /* Floating Cart */
+        .floating-cart {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: var(--rose-gold);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(232, 180, 184, 0.6);
+            transition: all 0.3s ease;
+            z-index: 200;
+        }
+
+        .floating-cart:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--warning);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 300;
+            backdrop-filter: blur(5px);
+        }
+
+        .cart-modal.open {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .cart-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--pink-light);
+        }
+
+        .cart-title {
+            font-family: 'Varela Round', sans-serif;
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            font-weight: 400;
+        }
+
+        .close-cart {
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-medium);
+            transition: color 0.3s ease;
+        }
+
+        .close-cart:hover {
+            color: var(--text-dark);
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-medium);
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid var(--pink-light);
+            animation: slideIn 0.3s ease;
+        }
+
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            background: var(--pink-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-left: 1rem;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .cart-item-price {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quantity-btn {
+            background: var(--pink-light);
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .quantity-btn:hover {
+            background: var(--pink-accent);
+            color: white;
+        }
+
+        /* Cart Footer */
+        .cart-summary {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--pink-light);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        .summary-row.total {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            padding-top: 0.8rem;
+            border-top: 1px solid var(--pink-light);
+        }
+
+        .discount-code {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .discount-input {
+            flex: 1;
+            padding: 0.6rem;
+            border: 2px solid var(--pink-light);
+            border-radius: 10px;
+            font-family: inherit;
+        }
+
+        .apply-discount {
+            background: var(--rose-gold);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .apply-discount:hover {
+            background: var(--pink-accent);
+        }
+
+        /* Customer Form */
+        .customer-form {
+            margin-top: 2rem;
+        }
+
+        .form-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--pink-light);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--rose-gold);
+            box-shadow: 0 0 0 3px rgba(232, 180, 184, 0.1);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--rose-gold), var(--pink-accent));
+            color: white;
+            border: none;
+            padding: 1.2rem;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(232, 180, 184, 0.4);
+            margin-top: 1rem;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(232, 180, 184, 0.5);
+        }
+
+        /* Success Modal */
+        .success-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 400;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-modal.show {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .success-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+            animation: bounceIn 0.5s ease;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4CAF50, #8BC34A);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .success-title {
+            font-family: 'Varela Round', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            font-weight: 400;
+        }
+
+        .success-message {
+            color: var(--text-medium);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .success-btn {
+            background: var(--rose-gold);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .success-btn:hover {
+            background: var(--pink-accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2rem;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            .countdown-timer {
+                gap: 0.8rem;
+            }
+
+            .time-value {
+                font-size: 1.5rem;
+                min-width: 45px;
+            }
+
+            .review-carousel {
+                gap: 1rem;
+            }
+
+            .review-card {
+                flex: 0 0 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        🎉 איסוף עצמי מפסגת זאב | משלוחים בתיאום מראש באזור פסגת זאב | הזמנות עד רביעי 12:00 בצהריים
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <h1 class="logo">K.Bakery Sweets</h1>
+            <p class="tagline">קורל ביטון | קינוחים בעבודת יד 💕</p>
+            
+            <div class="trust-badges">
+                <div class="badge">
+                    <div class="badge-icon">✓</div>
+                    <span>כשרות ביתית | חלבי/פרווה</span>
+                </div>
+                <div class="badge">
+                    <div class="badge-icon">📍</div>
+                    <span>איסוף ממאיר יושע 9, פסגת זאב</span>
+                </div>
+                <div class="badge">
+                    <div class="badge-icon">❤️</div>
+                    <span>500+ לקוחות מרוצים</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Social Media & Location Bar -->
+    <div class="social-location-bar">
+        <div class="social-links">
+            <a href="https://www.instagram.com/kbakery_sweets" target="_blank" class="social-link instagram">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1 1 12.324 0 6.162 6.162 0 0 1-12.324 0zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm4.965-10.405a1.44 1.44 0 1 1 2.881.001 1.44 1.44 0 0 1-2.881-.001z"/>
+                </svg>
+                אינסטגרם
+            </a>
+            <a href="https://www.facebook.com/share/1DFWRBxQPg/" target="_blank" class="social-link facebook">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+                פייסבוק
+            </a>
+            <a href="https://www.tiktok.com/@kbakery_sweets" target="_blank" class="social-link tiktok">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                </svg>
+                טיקטוק
+            </a>
+            <a href="https://wa.me/972527513002" target="_blank" class="social-link whatsapp">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+                </svg>
+                WhatsApp
+            </a>
+        </div>
+        <div class="location-info">
+            <a href="https://waze.com/ul?q=%D7%9E%D7%90%D7%99%D7%A8%20%D7%99%D7%95%D7%A9%D7%A2%209%20%D7%A4%D7%A1%D7%92%D7%AA%20%D7%96%D7%90%D7%91" target="_blank" class="waze-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#33CCFF">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+                מאיר יושע 9, פסגת זאב - נווט ב-Waze
+            </a>
+        </div>
+    </div>
+
+    <style>
+        .social-location-bar {
+            background: white;
+            padding: 1rem;
+            box-shadow: 0 2px 10px var(--shadow-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            text-decoration: none;
+            color: white;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .social-link.instagram {
+            background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+        }
+
+        .social-link.facebook {
+            background: #1877f2;
+        }
+
+        .social-link.tiktok {
+            background: #000;
+        }
+
+        .social-link.whatsapp {
+            background: #25D366;
+        }
+
+        .social-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .waze-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, #33CCFF, #00AAFF);
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .waze-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(51, 204, 255, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .social-location-bar {
+                flex-direction: column;
+            }
+
+            .social-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .location-info {
+                width: 100%;
+                text-align: center;
+            }
+
+            .waze-link {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+
+    <!-- Order Countdown -->
+    <div class="order-countdown">
+        <div class="countdown-title">⏰ זמן נותר להזמנה לסוף השבוע - עד רביעי 12:00:</div>
+        <div class="countdown-timer" id="countdown">
+            <div class="time-unit">
+                <span class="time-value" id="days">2</span>
+                <div class="time-label">ימים</div>
+            </div>
+            <div class="time-unit">
+                <span class="time-value" id="hours">14</span>
+                <div class="time-label">שעות</div>
+            </div>
+            <div class="time-unit">
+                <span class="time-value" id="minutes">32</span>
+                <div class="time-label">דקות</div>
+            </div>
+            <div class="time-unit">
+                <span class="time-value" id="seconds">45</span>
+                <div class="time-label">שניות</div>
+            </div>
+        </div>
+        <div class="stock-alert">
+            🔥 מלאי מוגבל - מהרו להזמין!
+        </div>
+    </div>
+
+    <!-- Social Proof -->
+    <div class="social-proof">
+        <div class="reviews-header">
+            <h2 class="reviews-title">מה הלקוחות אומרים</h2>
+            <div class="rating-summary">
+                <span class="stars">⭐⭐⭐⭐⭐</span>
+                <span>4.9 מתוך 5 (127 ביקורות)</span>
+            </div>
+        </div>
+        <div class="review-carousel">
+            <div class="review-card">
+                <div class="review-text">"העוגה הכי טעימה שאכלתי! כולם בבית התאהבו. מזמינה כל שבוע!"</div>
+                <div class="reviewer-name">שירה כהן</div>
+                <div class="review-date">לפני 3 ימים</div>
+            </div>
+            <div class="review-card">
+                <div class="review-text">"איכות ללא פשרות! טעים בדיוק כמו של סבתא. ממליצה בחום!"</div>
+                <div class="reviewer-name">מיכל לוי</div>
+                <div class="review-date">לפני שבוע</div>
+            </div>
+            <div class="review-card">
+                <div class="review-text">"השירות מעולה והמאפים טריים ומושלמים. תמיד חוזרת לעוד!"</div>
+                <div class="reviewer-name">נועה ברק</div>
+                <div class="review-date">לפני שבועיים</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Koral Section -->
+    <div class="about-section">
+        <div class="about-content">
+            <h2 class="about-title">קצת עליי 💕</h2>
+            <p class="about-text">
+                היי, אני קורל ביטון, בת 29 עם לב מרוקאי חם ואהבה אמיתית למתוקים.
+                התחלתי את K.Bakery Sweets מתוך תשוקה לייצר רגעים מתוקים ולראות חיוכים על הפנים של אנשים.
+                כל מוצר נעשה בעבודת יד, עם המון אהבה ותשומת לב לפרטים הקטנים.
+                המטרה שלי? לתת לכם טעם של בית, של חום, ושל אושר בכל ביס.
+                <br><br>
+                <strong>כי אצלנו במרוקו, כשנותנים - נותנים מהלב ובשפע! 🤗</strong>
+            </p>
+        </div>
+    </div>
+
+    <style>
+        .about-section {
+            background: white;
+            padding: 3rem 1rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px var(--shadow-light);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-section::before {
+            content: '❤️';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 100px;
+            opacity: 0.1;
+            transform: rotate(-15deg);
+        }
+
+        .about-title {
+            font-family: 'Varela Round', sans-serif;
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text {
+            color: var(--text-medium);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .about-section {
+                margin: 1rem;
+                padding: 2rem 1rem;
+            }
+
+            .about-title {
+                font-size: 1.5rem;
+            }
+
+            .about-text {
+                font-size: 1rem;
+            }
+        }
+    </style>
+
+    <!-- Categories -->
+    <div class="categories">
+        <button class="category-btn active" onclick="filterProducts('all')">הכל</button>
+        <button class="category-btn" onclick="filterProducts('cookies')">עוגיות</button>
+        <button class="category-btn" onclick="filterProducts('cakes')">עוגות</button>
+        <button class="category-btn" onclick="filterProducts('special')">מיוחדים</button>
+        <button class="category-btn" onclick="filterProducts('holiday')">חגים - בקרוב</button>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-container">
+        <div class="products" id="productsContainer"></div>
+    </div>
+
+    <!-- Floating Cart -->
+    <div class="floating-cart" onclick="openCart()">
+        🛒
+        <span class="cart-count" id="cartCount">0</span>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2 class="cart-title">העגלה שלך</h2>
+                <button class="close-cart" onclick="closeCart()">✕</button>
+            </div>
+            
+            <div id="cartItems"></div>
+            
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>סכום ביניים:</span>
+                    <span id="subtotal">₪0</span>
+                </div>
+                <div class="summary-row">
+                    <span>משלוח:</span>
+                    <span id="shipping">₪0</span>
+                </div>
+                <div class="summary-row total">
+                    <span>סה"כ לתשלום:</span>
+                    <span id="cartTotal">₪0</span>
+                </div>
+            </div>
+
+            <div class="customer-form">
+                <h3 class="form-title">פרטי הזמנה</h3>
+                <div class="form-group">
+                    <label>שם מלא *</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                <div class="form-group">
+                    <label>טלפון *</label>
+                    <input type="tel" id="customerPhone" required>
+                </div>
+                <div class="form-group">
+                    <label>אופן קבלה *</label>
+                    <select id="deliveryMethod" onchange="toggleAddressField()" style="width: 100%; padding: 0.8rem; border: 2px solid var(--pink-light); border-radius: 10px; font-family: inherit;">
+                        <option value="pickup">איסוף עצמי - מאיר יושע 9, פסגת זאב</option>
+                        <option value="delivery">משלוח בתיאום (פסגת זאב בלבד)</option>
+                    </select>
+                </div>
+                <div class="form-group" id="addressGroup" style="display: none;">
+                    <label>כתובת למשלוח (פסגת זאב בלבד)</label>
+                    <input type="text" id="customerAddress" placeholder="רחוב ומספר בפסגת זאב">
+                </div>
+                <div class="form-group">
+                    <label>הערות</label>
+                    <textarea id="customerNotes" rows="3" placeholder="בקשות מיוחדות, אלרגיות, פרווה/חלבי..."></textarea>
+                </div>
+                <button class="checkout-btn" onclick="checkout()">
+                    השלם הזמנה ועבור לתשלום
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <div class="success-icon">✓</div>
+            <h2 class="success-title">ההזמנה התקבלה!</h2>
+            <p class="success-message">
+                תודה רבה על ההזמנה! 💕<br>
+                קיבלתי את ההזמנה שלך ב-WhatsApp.<br>
+                אחזור אליך עם אישור ופרטי תשלום.<br>
+                📍 איסוף מ: מאיר יושע 9, פסגת זאב<br>
+                ⏰ בסוף השבוע
+            </p>
+            <button class="success-btn" onclick="closeSuccess()">סגור</button>
+        </div>
+    </div>
+
+    <!-- Legal Footer -->
+    <footer style="background: #f8f8f8; padding: 2rem 1rem; text-align: center; margin-top: 3rem; border-top: 1px solid #ddd;">
+        <div style="margin-bottom: 1rem;">
+            <a href="#" onclick="showTerms(); return false;" style="color: #666; margin: 0 10px;">תנאי שימוש</a> | 
+            <a href="#" onclick="showPrivacy(); return false;" style="color: #666; margin: 0 10px;">מדיניות פרטיות</a>
+        </div>
+        <p style="color: #999; font-size: 0.9rem;">© 2024 K.Bakery Sweets | קורל ביטון</p>
+        <p style="color: #999; font-size: 0.9rem;">מאיר יושע 9, פסגת זאב, ירושלים | 052-751-3002</p>
+        <p style="color: #999; font-size: 0.8rem; margin-top: 1rem;">
+            ⚠️ אלרגנים: המוצרים עלולים להכיל גלוטן, ביצים, חלב, אגוזים ובוטנים
+        </p>
+    </footer>
+
+    <!-- Terms Modal -->
+    <div id="termsModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10000; overflow: auto;">
+        <div style="background: white; margin: 5% auto; padding: 2rem; max-width: 800px; border-radius: 15px; position: relative;">
+            <button onclick="closeTerms()" style="position: absolute; top: 10px; left: 10px; background: none; border: none; font-size: 24px; cursor: pointer;">✕</button>
+            <h2 style="font-family: 'Varela Round', sans-serif; margin-bottom: 1rem;">תנאי שימוש</h2>
+            <div style="text-align: right; line-height: 1.8; color: #333;">
+                <h3>1. כללי</h3>
+                <p>ברוכים הבאים לאתר K.Bakery Sweets. השימוש באתר מהווה הסכמה לתנאים אלו.</p>
+                
+                <h3>2. הזמנות ותשלום</h3>
+                <p>• כל ההזמנות כפופות לזמינות המוצרים<br>
+                • הזמנות יש לבצע עד יום רביעי בשעה 12:00 לסוף השבוע<br>
+                • התשלום יתבצע מראש או באיסוף בתיאום<br>
+                • המחירים באתר כוללים מע"מ</p>
+                
+                <h3>3. איסוף ומשלוח</h3>
+                <p>• איסוף עצמי: מאיר יושע 9, פסגת זאב, ירושלים<br>
+                • משלוחים באזור פסגת זאב בלבד בתיאום מראש<br>
+                • דמי משלוח: 25₪</p>
+                
+                <h3>4. ביטולים</h3>
+                <p>• ניתן לבטל הזמנה עד 24 שעות לפני מועד האיסוף<br>
+                • ביטול מאוחר יותר יחויב ב-50% מערך ההזמנה<br>
+                • לא ניתן לבטל הזמנות מיוחדות/אישיות</p>
+                
+                <h3>5. אחריות המוצרים</h3>
+                <p>• המוצרים מיוצרים בכשרות ביתית<br>
+                • יש לצרוך את המוצרים תוך 3 ימים מהאיסוף<br>
+                • אין החזרות על מוצרי מזון<br>
+                • במקרה של בעיה באיכות המוצר בזמן האיסוף, נשמח לטפל בפנייה</p>
+                
+                <h3>6. אלרגנים</h3>
+                <p>המוצרים עלולים להכיל: גלוטן, ביצים, חלב, אגוזים, בוטנים, שומשום וסויה. באחריות הלקוח לוודא התאמת המוצרים.</p>
+                
+                <h3>7. קניין רוחני</h3>
+                <p>כל התכנים באתר הינם רכושה של K.Bakery Sweets ואין להעתיק או להשתמש בהם ללא אישור.</p>
+                
+                <h3>8. שינויים בתנאי השימוש</h3>
+                <p>אנו רשאים לעדכן את התנאים מעת לעת. השימוש באתר לאחר העדכון מהווה הסכמה לשינויים.</p>
+                
+                <h3>9. יצירת קשר</h3>
+                <p>לשאלות ובירורים: 052-751-3002 או דרך WhatsApp</p>
+                
+                <p style="margin-top: 2rem; font-weight: bold;">עדכון אחרון: דצמבר 2024</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Modal -->
+    <div id="privacyModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10000; overflow: auto;">
+        <div style="background: white; margin: 5% auto; padding: 2rem; max-width: 800px; border-radius: 15px; position: relative;">
+            <button onclick="closePrivacy()" style="position: absolute; top: 10px; left: 10px; background: none; border: none; font-size: 24px; cursor: pointer;">✕</button>
+            <h2 style="font-family: 'Varela Round', sans-serif; margin-bottom: 1rem;">מדיניות פרטיות</h2>
+            <div style="text-align: right; line-height: 1.8; color: #333;">
+                <h3>1. איסוף מידע</h3>
+                <p>אנו אוספים רק את המידע הנדרש לביצוע ההזמנה:<br>
+                • שם מלא<br>
+                • מספר טלפון<br>
+                • כתובת (במקרה של משלוח)<br>
+                • הערות מיוחדות להזמנה</p>
+                
+                <h3>2. שימוש במידע</h3>
+                <p>המידע שנאסף משמש אך ורק ל:<br>
+                • ביצוע וניהול ההזמנה<br>
+                • יצירת קשר לצורך תיאום איסוף/משלוח<br>
+                • שליחת עדכונים לגבי ההזמנה<br>
+                • שיפור השירות</p>
+                
+                <h3>3. אבטחת המידע</h3>
+                <p>• איננו שומרים פרטי כרטיס אשראי<br>
+                • התשלום מתבצע דרך אמצעי תשלום מאובטחים (Bit, PayBox)<br>
+                • המידע נשמר בצורה מאובטחת ולא נגיש לצדדים שלישיים</p>
+                
+                <h3>4. שיתוף מידע</h3>
+                <p>• לא נשתף את המידע שלך עם צד שלישי<br>
+                • לא נמכור או נשכיר את המידע שלך<br>
+                • המידע ישמש רק אותנו לצורך מתן השירות</p>
+                
+                <h3>5. Cookies</h3>
+                <p>האתר משתמש בעוגיות (Cookies) לשיפור חוויית הגלישה. ניתן לחסום עוגיות בהגדרות הדפדפן.</p>
+                
+                <h3>6. זכויות המשתמש</h3>
+                <p>באפשרותך:<br>
+                • לבקש לעיין במידע השמור עליך<br>
+                • לבקש תיקון או מחיקת המידע<br>
+                • להסיר את עצמך מרשימת התפוצה</p>
+                
+                <h3>7. ילדים</h3>
+                <p>האתר אינו מיועד לילדים מתחת לגיל 13. איננו אוספים מידע מילדים ביודעין.</p>
+                
+                <h3>8. שינויים במדיניות</h3>
+                <p>נעדכן מדיניות זו מעת לעת. שינויים מהותיים יפורסמו באתר.</p>
+                
+                <h3>9. יצירת קשר</h3>
+                <p>לשאלות בנושא פרטיות:<br>
+                טלפון: 052-751-3002<br>
+                WhatsApp: 052-751-3002</p>
+                
+                <p style="margin-top: 2rem; font-weight: bold;">עדכון אחרון: דצמבר 2024</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Legal pages functions
+        function showTerms() {
+            document.getElementById('termsModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeTerms() {
+            document.getElementById('termsModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        function showPrivacy() {
+            document.getElementById('privacyModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closePrivacy() {
+            document.getElementById('privacyModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close modals on outside click
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('termsModal')) {
+                closeTerms();
+            }
+            if (event.target == document.getElementById('privacyModal')) {
+                closePrivacy();
+            }
+        }
+    </script>
+
+    <!-- Accessibility Widget - UserWay -->
+    <script>
+        (function(){
+            var s = document.createElement("script");
+            s.setAttribute("data-account", "lLN6K9HvIT");
+            s.setAttribute("src", "https://cdn.userway.org/widget.js");
+            document.body.appendChild(s);
+        })();
+    </script>
+    <noscript>Enable JavaScript to ensure website accessibility</noscript>
+    
+    <!-- Custom Accessibility Panel -->
+    <div id="accessibilityPanel" style="display: none; position: fixed; top: 50%; right: 20px; transform: translateY(-50%); background: white; border-radius: 15px; padding: 20px; box-shadow: 0 5px 30px rgba(0,0,0,0.3); z-index: 10000; width: 280px;">
+        <h3 style="margin-bottom: 15px; font-family: 'Varela Round', sans-serif;">הגדרות נגישות</h3>
+        
+        <button onclick="adjustFontSize(1.2)" style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 8px; background: white; cursor: pointer;">
+            🔍 הגדל טקסט
+        </button>
+        
+        <button onclick="adjustFontSize(0.9)" style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 8px; background: white; cursor: pointer;">
+            🔍 הקטן טקסט
+        </button>
+        
+        <button onclick="adjustFontSize(1)" style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 8px; background: white; cursor: pointer;">
+            ↺ טקסט רגיל
+        </button>
+        
+        <button onclick="toggleHighContrast()" style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 8px; background: white; cursor: pointer;">
+            ◐ ניגודיות גבוהה
+        </button>
+        
+        <button onclick="toggleGrayscale()" style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 8px; background: white; cursor: pointer;">
+            🎨 שחור לבן
+        </button>
+        
+        <button onclick="toggleUnderlines()" style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 8px; background: white; cursor: pointer;">
+            <u>קו תחתון לקישורים</u>
+        </button>
+        
+        <button onclick="toggleReadableFont()" style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 8px; background: white; cursor: pointer;">
+            📖 גופן קריא
+        </button>
+        
+        <button onclick="resetAccessibility()" style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 8px; background: #f0f0f0; cursor: pointer;">
+            ↺ איפוס הכל
+        </button>
+        
+        <button onclick="closeAccessibility()" style="width: 100%; padding: 10px; background: var(--rose-gold); color: white; border: none; border-radius: 8px; cursor: pointer;">
+            סגור
+        </button>
+    </div>
+    
+    <!-- Accessibility Button -->
+    <button id="accessibilityBtn" onclick="toggleAccessibility()" style="position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; background: #4A90E2; color: white; border: none; border-radius: 50%; font-size: 28px; cursor: pointer; z-index: 9999; box-shadow: 0 3px 15px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;" aria-label="תפריט נגישות">
+        ♿
+    </button>
+    
+    <script>
+        // Accessibility Functions
+        let fontSize = 1;
+        let highContrast = false;
+        let grayscale = false;
+        let underlines = false;
+        let readableFont = false;
+        
+        function toggleAccessibility() {
+            const panel = document.getElementById('accessibilityPanel');
+            panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+        }
+        
+        function closeAccessibility() {
+            document.getElementById('accessibilityPanel').style.display = 'none';
+        }
+        
+        function adjustFontSize(multiplier) {
+            fontSize = multiplier;
+            document.body.style.fontSize = (16 * multiplier) + 'px';
+            localStorage.setItem('fontSize', multiplier);
+        }
+        
+        function toggleHighContrast() {
+            highContrast = !highContrast;
+            if (highContrast) {
+                document.body.style.filter = 'contrast(1.5)';
+                document.body.style.background = '#000';
+                document.body.style.color = '#fff';
+            } else {
+                document.body.style.filter = '';
+                document.body.style.background = '';
+                document.body.style.color = '';
+            }
+            localStorage.setItem('highContrast', highContrast);
+        }
+        
+        function toggleGrayscale() {
+            grayscale = !grayscale;
+            document.documentElement.style.filter = grayscale ? 'grayscale(1)' : '';
+            localStorage.setItem('grayscale', grayscale);
+        }
+        
+        function toggleUnderlines() {
+            underlines = !underlines;
+            const style = document.getElementById('underlineStyle') || document.createElement('style');
+            style.id = 'underlineStyle';
+            style.innerHTML = underlines ? 'a { text-decoration: underline !important; }' : '';
+            if (!document.getElementById('underlineStyle')) {
+                document.head.appendChild(style);
+            }
+            localStorage.setItem('underlines', underlines);
+        }
+        
+        function toggleReadableFont() {
+            readableFont = !readableFont;
+            document.body.style.fontFamily = readableFont ? 'Arial, sans-serif' : '';
+            localStorage.setItem('readableFont', readableFont);
+        }
+        
+        function resetAccessibility() {
+            adjustFontSize(1);
+            if (highContrast) toggleHighContrast();
+            if (grayscale) toggleGrayscale();
+            if (underlines) toggleUnderlines();
+            if (readableFont) toggleReadableFont();
+            localStorage.clear();
+        }
+        
+        // Load saved preferences
+        window.addEventListener('load', function() {
+            const savedFontSize = localStorage.getItem('fontSize');
+            if (savedFontSize) adjustFontSize(parseFloat(savedFontSize));
+            
+            if (localStorage.getItem('highContrast') === 'true') toggleHighContrast();
+            if (localStorage.getItem('grayscale') === 'true') toggleGrayscale();
+            if (localStorage.getItem('underlines') === 'true') toggleUnderlines();
+            if (localStorage.getItem('readableFont') === 'true') toggleReadableFont();
+        });
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            // Alt + A to open accessibility
+            if (e.altKey && e.key === 'a') {
+                toggleAccessibility();
+            }
+            // Escape to close
+            if (e.key === 'Escape') {
+                closeAccessibility();
+            }
+        });
+        
+        // Add ARIA labels
+        document.querySelectorAll('button').forEach(btn => {
+            if (!btn.getAttribute('aria-label')) {
+                btn.setAttribute('aria-label', btn.innerText || 'כפתור');
+            }
+        });
+        
+        document.querySelectorAll('a').forEach(link => {
+            if (!link.getAttribute('aria-label')) {
+                link.setAttribute('aria-label', link.innerText || 'קישור');
+            }
+        });
+        
+        // Focus management
+        const focusableElements = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+        const modal = document.querySelector('#accessibilityPanel');
+        
+        if (modal) {
+            const firstFocusableElement = modal.querySelectorAll(focusableElements)[0];
+            const focusableContent = modal.querySelectorAll(focusableElements);
+            const lastFocusableElement = focusableContent[focusableContent.length - 1];
+            
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Tab' && modal.style.display !== 'none') {
+                    if (e.shiftKey) {
+                        if (document.activeElement === firstFocusableElement) {
+                            lastFocusableElement.focus();
+                            e.preventDefault();
+                        }
+                    } else {
+                        if (document.activeElement === lastFocusableElement) {
+                            firstFocusableElement.focus();
+                            e.preventDefault();
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+
+    <script>
+        // Enhanced Products Data with psychological triggers
+        const products = [
+            {
+                id: 1,
+                name: 'כדורי שוקולד',
+                description: 'כדורי שוקולד קלאסיים, מושלמים ונמסים בפה - 20 יחידות',
+                price: 45,
+                oldPrice: 55,
+                category: 'cookies',
+                emoji: '🍫',
+                badge: 'bestseller',
+                sold: 234,
+                rating: 4.9,
+                reviews: 45
+            },
+            {
+                id: 2,
+                name: 'עוגת טריקולד',
+                description: 'עוגת שכבות מדהימה על בסיס כדורי השוקולד המפורסמים שלנו',
+                price: 85,
+                category: 'cakes',
+                emoji: '🎂',
+                badge: 'limited',
+                sold: 67,
+                rating: 5.0,
+                reviews: 28
+            },
+            {
+                id: 3,
+                name: 'אלפחורס',
+                description: 'עוגיות ארגנטינאיות מפנקות עם דולסה דה לצ\'ה - 12 יחידות',
+                price: 60,
+                oldPrice: 70,
+                category: 'cookies',
+                emoji: '🥮',
+                badge: 'bestseller',
+                sold: 189,
+                rating: 4.8,
+                reviews: 37
+            },
+            {
+                id: 4,
+                name: 'מגולגלות קינדר',
+                description: 'מגולגלות שוקולד עם מילוי קינדר מהמם - 15 יחידות',
+                price: 50,
+                category: 'special',
+                emoji: '🍩',
+                badge: 'new',
+                sold: 92,
+                rating: 4.9,
+                reviews: 19
+            },
+            {
+                id: 5,
+                name: 'מגולגלות שוקולד לבן וקורנפלקס',
+                description: 'שילוב מנצח של שוקולד לבן וקורנפלקס פריך - 15 יחידות',
+                price: 45,
+                category: 'special',
+                emoji: '🍪',
+                sold: 112,
+                rating: 4.7,
+                reviews: 23
+            },
+            {
+                id: 6,
+                name: 'מגולגלות במבה אדומה',
+                description: 'חדש! מגולגלות במבה אדומה ושוקולד לבן - 15 יחידות',
+                price: 45,
+                category: 'special',
+                emoji: '🥜',
+                badge: 'new',
+                sold: 56,
+                rating: 5.0,
+                reviews: 14
+            },
+            {
+                id: 7,
+                name: 'שוקולד דובאי אישי',
+                description: 'הטרנד החם! שוקולד דובאי עם קדאיף ופיסטוק - מנה אישית',
+                price: 25,
+                category: 'special',
+                emoji: '🍫',
+                badge: 'limited',
+                sold: 145,
+                rating: 5.0,
+                reviews: 31
+            },
+            {
+                id: 8,
+                name: 'עוגת שוקולד מושחתת',
+                description: 'עוגת השוקולד האולטימטיבית - עשירה, נמסה ומכורת',
+                price: 120,
+                oldPrice: 140,
+                category: 'cakes',
+                emoji: '🍰',
+                badge: 'bestseller',
+                sold: 203,
+                rating: 4.9,
+                reviews: 52
+            },
+            {
+                id: 9,
+                name: 'עוגיות שוקולד צ\'יפס מיני',
+                description: 'עוגיות מיני מושלמות - 20 יחידות | אפשר להוסיף ממרח בצד ב-10₪',
+                price: 35,
+                category: 'cookies',
+                emoji: '🍪',
+                badge: 'new',
+                sold: 78,
+                rating: 4.9,
+                reviews: 18,
+                hasOption: true,
+                optionText: 'להוסיף ממרח שוקולד/לוטוס',
+                optionPrice: 10
+            },
+            {
+                id: 10,
+                name: 'עוגיות שוקולד צ\'יפס',
+                description: 'עוגיות שוקולד צ\'יפס קלאסיות בגודל מלא - 12 יחידות',
+                price: 45,
+                category: 'cookies',
+                emoji: '🍪',
+                sold: 156,
+                rating: 4.8,
+                reviews: 34
+            },
+            {
+                id: 11,
+                name: 'עוגיות אמסטרדם',
+                description: 'עוגיות חמאה הולנדיות עם קרמל ותבלינים - 15 יחידות',
+                price: 55,
+                category: 'cookies',
+                emoji: '🧇',
+                badge: 'limited',
+                sold: 93,
+                rating: 5.0,
+                reviews: 27
+            }
+        ];
+
+        // State
+        let cart = [];
+        let currentFilter = 'all';
+
+        // Initialize
+        window.onload = function() {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hide');
+            }, 1000);
+            
+            renderProducts();
+            startCountdown();
+            updateLiveVisitors();
+        };
+
+        // Countdown Timer
+        function startCountdown() {
+            const targetDate = new Date();
+            // Find next Wednesday at 12:00
+            const daysUntilWednesday = (3 - targetDate.getDay() + 7) % 7;
+            targetDate.setDate(targetDate.getDate() + (daysUntilWednesday || 7));
+            targetDate.setHours(12, 0, 0, 0);
+
+            setInterval(() => {
+                const now = new Date();
+                const diff = targetDate - now;
+
+                if (diff > 0) {
+                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                    document.getElementById('days').textContent = days;
+                    document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                    document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                    document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+                } else {
+                    // Reset to next week
+                    targetDate.setDate(targetDate.getDate() + 7);
+                }
+            }, 1000);
+        }
+
+        // Live Visitors Simulation
+        function updateLiveVisitors() {
+            const visitors = Math.floor(Math.random() * 15) + 8;
+            // Can add a live visitors indicator if needed
+        }
+
+        // Render Products
+        function renderProducts() {
+            const container = document.getElementById('productsContainer');
+            const filteredProducts = currentFilter === 'all' 
+                ? products 
+                : products.filter(p => p.category === currentFilter);
+            
+            container.innerHTML = filteredProducts.map((product, index) => `
+                <div class="product-card" style="animation-delay: ${index * 0.1}s">
+                    ${product.badge ? `<div class="product-badge ${product.badge}">
+                        ${product.badge === 'bestseller' ? 'רב מכר' : 
+                          product.badge === 'limited' ? 'מלאי מוגבל' : 
+                          product.badge === 'new' ? 'חדש' : ''}
+                    </div>` : ''}
+                    <div class="product-image">
+                        <span>${product.emoji}</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-stats">
+                            <div class="stat">⭐ ${product.rating} (${product.reviews})</div>
+                            <div class="stat">🛒 נמכרו ${product.sold}</div>
+                        </div>
+                        <div class="product-footer">
+                            <div>
+                                ${product.oldPrice ? `<span class="old-price">₪${product.oldPrice}</span>` : ''}
+                                <span class="product-price">₪${product.price}</span>
+                            </div>
+                            <button class="add-to-cart" onclick="addToCart(${product.id})">
+                                הוסף לעגלה
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter Products
+        function filterProducts(category) {
+            currentFilter = category;
+            
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Special handling for holiday category
+            if (category === 'holiday') {
+                const container = document.getElementById('productsContainer');
+                container.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 4rem 2rem;">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">🎉</div>
+                        <h2 style="font-family: 'Varela Round', sans-serif; font-size: 2rem; color: var(--text-dark); margin-bottom: 1rem;">
+                            קינוחים לחגים - בקרוב!
+                        </h2>
+                        <p style="color: var(--text-medium); font-size: 1.1rem; max-width: 600px; margin: 0 auto;">
+                            אני עובדת על קולקציית חגים מיוחדת עבורכם!<br>
+                            סופגניות מושקעות, עוגיות חג מעוצבות ועוד הפתעות מתוקות.<br>
+                            עקבו אחריי באינסטגרם לעדכונים 💕
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+            
+            renderProducts();
+        }
+
+        // Add to Cart with animation
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            
+            // Special handling for mini cookies with spread option
+            if (product.id === 9 && product.hasOption) {
+                showSpreadOption(product);
+                return;
+            }
+            
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCartCount();
+            
+            // Success feedback
+            const btn = event.target;
+            const originalText = btn.innerText;
+            btn.innerText = '✓ נוסף!';
+            btn.style.background = 'linear-gradient(135deg, #4CAF50, #8BC34A)';
+            
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.background = '';
+            }, 1000);
+        }
+
+        // Show spread option popup
+        function showSpreadOption(product) {
+            const popup = document.createElement('div');
+            popup.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: white;
+                padding: 2rem;
+                border-radius: 20px;
+                box-shadow: 0 10px 50px rgba(0,0,0,0.3);
+                z-index: 1000;
+                text-align: center;
+                max-width: 400px;
+                animation: popIn 0.3s ease;
+            `;
+            
+            popup.innerHTML = `
+                <h3 style="font-family: 'Varela Round', sans-serif; margin-bottom: 1rem;">תוספת ממרח? 🍫</h3>
+                <p style="margin-bottom: 1.5rem;">תרצי להוסיף ממרח שוקולד או לוטוס בצד?<br>
+                <strong>רק 10₪ נוספים</strong></p>
+                <div style="display: flex; gap: 1rem; justify-content: center;">
+                    <button onclick="addWithSpread(${product.id})" style="
+                        background: linear-gradient(135deg, var(--rose-gold), var(--pink-accent));
+                        color: white;
+                        border: none;
+                        padding: 0.8rem 1.5rem;
+                        border-radius: 20px;
+                        cursor: pointer;
+                        font-weight: 600;
+                    ">כן, עם ממרח! (+10₪)</button>
+                    <button onclick="addWithoutSpread(${product.id})" style="
+                        background: white;
+                        color: var(--text-dark);
+                        border: 2px solid var(--pink-light);
+                        padding: 0.8rem 1.5rem;
+                        border-radius: 20px;
+                        cursor: pointer;
+                        font-weight: 600;
+                    ">לא, רק עוגיות</button>
+                </div>
+            `;
+            
+            // Add overlay
+            const overlay = document.createElement('div');
+            overlay.id = 'popup-overlay';
+            overlay.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0,0,0,0.5);
+                z-index: 999;
+            `;
+            overlay.onclick = () => closeSpreadPopup();
+            
+            document.body.appendChild(overlay);
+            document.body.appendChild(popup);
+            popup.id = 'spread-popup';
+        }
+
+        function addWithSpread(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId && item.withSpread);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ 
+                    ...product, 
+                    quantity: 1, 
+                    withSpread: true,
+                    price: product.price + 10,
+                    originalPrice: product.price,
+                    addOnText: ' + ממרח'
+                });
+            }
+            
+            closeSpreadPopup();
+            updateCartCount();
+            showAddedFeedback();
+        }
+
+        function addWithoutSpread(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId && !item.withSpread);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1, withSpread: false });
+            }
+            
+            closeSpreadPopup();
+            updateCartCount();
+            showAddedFeedback();
+        }
+
+        function closeSpreadPopup() {
+            const popup = document.getElementById('spread-popup');
+            const overlay = document.getElementById('popup-overlay');
+            if (popup) popup.remove();
+            if (overlay) overlay.remove();
+        }
+
+        function showAddedFeedback() {
+            const feedback = document.createElement('div');
+            feedback.style.cssText = `
+                position: fixed;
+                bottom: 100px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: #4CAF50;
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 25px;
+                font-weight: 600;
+                animation: slideUp 0.5s ease;
+                z-index: 1000;
+            `;
+            feedback.textContent = '✓ נוסף לעגלה!';
+            document.body.appendChild(feedback);
+            
+            setTimeout(() => feedback.remove(), 2000);
+        }
+
+        // Add animation styles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes popIn {
+                from { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+                to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            }
+            @keyframes slideUp {
+                from { transform: translateX(-50%) translateY(50px); opacity: 0; }
+                to { transform: translateX(-50%) translateY(0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Update Cart Count
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').innerText = count;
+            
+            // Pulse animation
+            const cartIcon = document.querySelector('.floating-cart');
+            cartIcon.style.animation = 'pulse 0.5s';
+            setTimeout(() => {
+                cartIcon.style.animation = '';
+            }, 500);
+        }
+
+        // Cart Functions
+        function openCart() {
+            document.getElementById('cartModal').classList.add('open');
+            renderCart();
+        }
+
+        function closeCart() {
+            document.getElementById('cartModal').classList.remove('open');
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartItems');
+            
+            if (cart.length === 0) {
+                container.innerHTML = '<div class="cart-empty">העגלה ריקה 🛒<br>בואו נמלא אותה בטעמים!</div>';
+                updateCartSummary();
+                return;
+            }
+            
+            container.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-image">${item.emoji}</div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-name">${item.name}${item.addOnText || ''}</div>
+                        <div class="cart-item-price">₪${item.originalPrice || item.price} ליחידה${item.withSpread ? ' (+10₪ ממרח)' : ''}</div>
+                    </div>
+                    <div class="cart-item-quantity">
+                        <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1, ${item.withSpread || false})">-</button>
+                        <span>${item.quantity}</span>
+                        <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1, ${item.withSpread || false})">+</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            updateCartSummary();
+        }
+
+        function updateCartSummary() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const deliveryMethod = document.getElementById('deliveryMethod')?.value || 'pickup';
+            const shipping = deliveryMethod === 'delivery' ? 25 : 0;
+            const total = subtotal + shipping;
+            
+            document.getElementById('subtotal').innerText = `₪${subtotal}`;
+            document.getElementById('shipping').innerText = shipping === 0 ? 'איסוף עצמי' : `₪${shipping} (משלוח)`;
+            document.getElementById('cartTotal').innerText = `₪${total}`;
+        }
+
+        function toggleAddressField() {
+            const method = document.getElementById('deliveryMethod').value;
+            const addressGroup = document.getElementById('addressGroup');
+            if (method === 'delivery') {
+                addressGroup.style.display = 'block';
+            } else {
+                addressGroup.style.display = 'none';
+            }
+            updateCartSummary();
+        }
+
+        function updateQuantity(productId, change, withSpread = false) {
+            const item = cart.find(item => 
+                item.id === productId && 
+                (withSpread ? item.withSpread : !item.withSpread)
+            );
+            
+            if (item) {
+                item.quantity += change;
+                
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => !(i.id === productId && i.withSpread === withSpread));
+                }
+                
+                updateCartCount();
+                renderCart();
+            }
+        }
+
+        function checkout() {
+            const name = document.getElementById('customerName').value;
+            const phone = document.getElementById('customerPhone').value;
+            const deliveryMethod = document.getElementById('deliveryMethod').value;
+            const address = document.getElementById('customerAddress').value;
+            const notes = document.getElementById('customerNotes').value;
+            
+            if (!name || !phone) {
+                alert('נא למלא שם וטלפון');
+                return;
+            }
+
+            if (deliveryMethod === 'delivery' && !address) {
+                alert('נא למלא כתובת למשלוח');
+                return;
+            }
+            
+            if (cart.length === 0) {
+                alert('העגלה ריקה');
+                return;
+            }
+            
+            // Prepare order
+            const orderItems = cart.map(item => 
+                `${item.name} (${item.quantity} יח\') - ₪${item.price * item.quantity}`
+            ).join('\n');
+            
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = deliveryMethod === 'delivery' ? 25 : 0;
+            const total = subtotal + shipping;
+            
+            const deliveryText = deliveryMethod === 'pickup' 
+                ? 'איסוף עצמי מ: מאיר יושע 9, פסגת זאב'
+                : `משלוח לכתובת: ${address}`;
+            
+            const message = encodeURIComponent(
+                `🧁 *הזמנה חדשה מ-K.Bakery Sweets*\n\n` +
+                `*שם:* ${name}\n` +
+                `*טלפון:* ${phone}\n` +
+                `*אופן קבלה:* ${deliveryText}\n` +
+                `${notes ? `*הערות:* ${notes}\n` : ''}` +
+                `\n*פירוט הזמנה:*\n${orderItems}\n` +
+                `\n*סיכום:*\n` +
+                `סכום ביניים: ₪${subtotal}\n` +
+                `${shipping > 0 ? `דמי משלוח: ₪${shipping}\n` : ''}` +
+                `*סה"כ לתשלום: ₪${total}*\n\n` +
+                `📍 כתובת לאיסוף: מאיר יושע 9, פסגת זאב, ירושלים\n` +
+                `⏰ איסוף בסוף השבוע`
+            );
+            
+            // Your WhatsApp number
+            const whatsappNumber = '972527513002'; // מספר WhatsApp של קורל
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
+            
+            window.open(whatsappUrl, '_blank');
+            
+            // Show success
+            closeCart();
+            document.getElementById('successModal').classList.add('show');
+            
+            // Clear cart
+            setTimeout(() => {
+                cart = [];
+                updateCartCount();
+                
+                // Clear form
+                document.getElementById('customerName').value = '';
+                document.getElementById('customerPhone').value = '';
+                document.getElementById('customerAddress').value = '';
+                document.getElementById('customerNotes').value = '';
+                document.getElementById('deliveryMethod').value = 'pickup';
+                toggleAddressField();
+            }, 2000);
+        }
+
+        function closeSuccess() {
+            document.getElementById('successModal').classList.remove('show');
+        }
+
+        // Close modals on outside click
+        document.getElementById('cartModal').addEventListener('click', function(e) {
+            if (e.target === this) closeCart();
+        });
+
+        document.getElementById('successModal').addEventListener('click', function(e) {
+            if (e.target === this) closeSuccess();
+        });
+    </script>
+</body>
+</html>
